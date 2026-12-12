@@ -21,7 +21,7 @@ cp ${ROOT_DIR}/env/common/.bash_aliases $HOME/.bash_aliases
 cp ${ROOT_DIR}/env/common/.bashrc $HOME/.bashrc
 cp ${ROOT_DIR}/env/common/.gitignore $HOME/.gitignore
 cp ${ROOT_DIR}/env/common/.gitconfig $HOME/.gitconfig
-source $HOME/.bashrc
+. $HOME/.bashrc
 
 echo "copying configuration files ..."
 source_dir="${ROOT_DIR}/env/${TARGET_ENV}/.config"
@@ -88,7 +88,7 @@ if ! flatpak info us.zoom.Zoom &>/dev/null; then
   echo -e "[General]\nenableAlphaBuffer=false\nenableWaylandShare=true" >~/.var/app/us.zoom.Zoom/config/zoomus.conf
 fi
 
-if ! (fc-list | grep -qi "JetBrains Mono"); then
+if ! (fc-list | grep -qi "JetBrainsMono"); then
   echo "installing terminal fonts ..."
   mkdir -p ~/.local/share/fonts
   cd ~/.local/share/fonts
@@ -110,7 +110,7 @@ if ! (dpkg -l gh 2>/dev/null | grep -q '^ii'); then
     sudo apt install -y gh
 fi
 
-if ! command -v go; then
+if ! command -v go &>/dev/null; then
   GO_VERSION=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -1)
 
   echo "installing latest Go toolchain (${GO_VERSION}) ..."
