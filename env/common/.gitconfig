@@ -1,0 +1,11 @@
+[core]
+	excludesfile = /home/jaypipes/.gitignore
+[user]
+	email = jaypipes@gmail.com
+	name = Jay Pipes
+[url "git@github.com:"]
+	insteadOf = https://github.com/
+[init]
+	defaultBranch = main
+[advice]
+	skippedCherryPicks = false
