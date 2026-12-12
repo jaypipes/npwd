@@ -45,7 +45,7 @@ fi
 
 if (lspci | grep -qi nvidia) && ! (dpkg -l nvidia-driver-615-open 2>/dev/null | grep -q '^ii'); then
   echo "installing fixed nvidia drivers ..."
-  sudo apt purge '~nnvidia'
+  sudo apt purge -y '~nnvidia'
   sudo apt autoremove -y
   sudo apt install -y nvidia-driver-615-open
 fi
@@ -88,7 +88,7 @@ if ! flatpak info us.zoom.Zoom &>/dev/null; then
   echo -e "[General]\nenableAlphaBuffer=false\nenableWaylandShare=true" >~/.var/app/us.zoom.Zoom/config/zoomus.conf
 fi
 
-if ! (fc-list | grep -qi "JetBrainsMono"); then
+if ! (fc-list | grep -qi "JetBrainsMono") && ! ls ~/.local/share/fonts/JetBrainsMono* &>/dev/null; then
   echo "installing terminal fonts ..."
   mkdir -p ~/.local/share/fonts
   cd ~/.local/share/fonts
@@ -119,10 +119,10 @@ if ! command -v go &>/dev/null; then
   sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf ${GO_VERSION}.linux-amd64.tar.gz
   sudo rm -f ${GO_VERSION}.linux-amd64.tar.gz
 
-  go install golang.org/x/tools/gopls@latest
-  go install github.com/go-delve/delve/cmd/dlv@latest
-  go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-  go install mvdan.cc/gofumpt@latest
+  /usr/local/go/bin/go install golang.org/x/tools/gopls@latest
+  /usr/local/go/bin/go install github.com/go-delve/delve/cmd/dlv@latest
+  /usr/local/go/bin/go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+  /usr/local/go/bin/go install mvdan.cc/gofumpt@latest
 fi
 
 mkdir -p "$HOME/.config/npwd"
