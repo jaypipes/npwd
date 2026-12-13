@@ -24,7 +24,7 @@ cp ${src_dir}/nvim/lazyvim.json ${dest_dir}/nvim/lazyvim.json
 cp ${src_dir}/nvim/lazy-lock.json ${dest_dir}/nvim/lazy-lock.json
 cp ${src_dir}/nvim/stylua.toml ${dest_dir}/nvim/stylua.toml
 
-# COSMIC DE stores its configuration in as Rusty Object Notation (RON) files
+# COSMIC DE stores its configuration as Rusty Object Notation (RON) files
 # in ~/.config/cosmic. Each component has its own subdirectory named by
 # reverse-domain AppID (e.g. com.system76.CosmicPanel.Panel/v1/), and
 # individual settings are stored as separate single-line files)

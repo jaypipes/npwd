@@ -54,10 +54,11 @@ echo "installing core packages ..."
 
 sudo apt install -y \
   ack \
+  bat \
   blueman \
   build-essential \
-  wget \
-  neovim
+  neovim \
+  wget
 
 if ! (dpkg -l brave-browser 2>/dev/null | grep -q '^ii'); then
   echo "installing brave ..."
