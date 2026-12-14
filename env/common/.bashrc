@@ -116,5 +116,9 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
+if [ -f "$HOME/.cargo/env" ]; then
+  . "$HOME/.cargo/env"
+fi
 
+export EDITOR=nvim
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
