@@ -48,6 +48,9 @@ if (lspci | grep -qi nvidia) && ! (dpkg -l nvidia-driver-615-open 2>/dev/null | 
   sudo apt purge -y '~nnvidia'
   sudo apt autoremove -y
   sudo apt install -y nvidia-driver-615-open
+  sudo cp ${ROOT_DIR}/env/${TARGET_ENV}/etc/modprobe.d/nvidia-suspend.conf /etc/modprobe.d/nvidia-suspend.conf
+  sudo update-initramfs -u
+  sudo reboot
 fi
 
 echo "fixing bluetooth system ..."
@@ -102,6 +105,12 @@ if ! (fc-list | grep -qi "JetBrainsMono") && ! ls ~/.local/share/fonts/JetBrains
   rm JetBrainsMono.zip
   fc-cache -fv
   cd -
+fi
+
+if ! command -v node &>/dev/null; then
+  curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/$(curl -s https://api.github.com/repos/nvm-sh/nvm/releases/latest | grep 'tag_name' | cut -d'"' -f4)/install.sh" | bash
+  source ~/.bashrc
+  nvm install --lts
 fi
 
 if ! (dpkg -l gh 2>/dev/null | grep -q '^ii'); then
