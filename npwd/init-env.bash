@@ -50,6 +50,10 @@ if (lspci | grep -qi nvidia) && ! (dpkg -l nvidia-driver-615-open 2>/dev/null | 
   sudo apt install -y nvidia-driver-615-open
 fi
 
+echo "fixing bluetooth system ..."
+systemctl --user daemon-reload && sleep 5
+systemctl --user restart pipewire pipewire-pulse wireplumber
+
 echo "installing core packages ..."
 
 sudo apt install -y \
@@ -124,6 +128,12 @@ if ! command -v go &>/dev/null; then
   /usr/local/go/bin/go install github.com/go-delve/delve/cmd/dlv@latest
   /usr/local/go/bin/go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
   /usr/local/go/bin/go install mvdan.cc/gofumpt@latest
+fi
+
+if ! command -v cargo &>/dev/null; then
+  echo "installing latest stable Rust toolchain ..."
+
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
 fi
 
 mkdir -p "$HOME/.config/npwd"
