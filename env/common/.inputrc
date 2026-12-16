@@ -1,0 +1,3 @@
+# Up/Down arrow searches history by typed prefix
+"\e[A": history-search-backward
+"\e[B": history-search-forward   
